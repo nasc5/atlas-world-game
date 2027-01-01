@@ -27,3 +27,6 @@ jobs:
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Conferir endereço publicado
+        run: curl --fail --retry 10 --retry-delay 5 --retry-all-errors "${{ steps.deployment.outputs.page_url }}" | grep -q "ATLAS"

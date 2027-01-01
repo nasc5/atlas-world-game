@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });\n  const pageErrors = [];\n  page.on("pageerror", error => pageErrors.push(error.message));
   const leafletStub = `window.L={map:function(){return{setView:function(){return this},on:function(){return this},flyTo:function(){return this},removeLayer:function(){return this},fitBounds:function(){return this}}},tileLayer:function(){return{addTo:function(){return this}}},marker:function(){return{addTo:function(){return this}}},divIcon:function(){return{}},circleMarker:function(){return{addTo:function(){return this}}},latLngBounds:function(){return{pad:function(){return this}}}};`;
   await page.route("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", route => route.fulfill({ contentType: "application/javascript", body: leafletStub }));
   await page.route("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", route => route.fulfill({ contentType: "text/css", body: "" }));
@@ -22,7 +22,7 @@ const assert = require("node:assert/strict");
   assert.equal(await page.locator("#hint").isVisible(), true);
   assert.equal(await page.locator("#hint-button").isDisabled(), true);
   await page.locator("#expedition").click();
-  assert.match(await page.locator("#meta").innerText(), /EXPEDIÇÃO · ETAPA 1 DE 5/);
+  assert.match(await page.locator("#meta").innerText(), /EXPEDIÇÃO · ETAPA 1 DE 5/);\n  assert.match(await page.locator("#city-art").getAttribute("src"), /assets\\/cities\\//);\n  await page.setViewportSize({ width: 390, height: 844 });\n  assert.equal(await page.locator("#mission-search").isVisible(), true);\n  assert.equal(await page.locator("#expedition").isVisible(), true);\n  assert.deepEqual(pageErrors, []);
   assert.equal(await page.locator("#hint-button").isVisible(), false);
   const rules = await page.evaluate(() => ({ cities: AtlasGame.cities.length, destinations: AtlasGame.missions.length, daily: AtlasGame.dailyMission(AtlasGame.dateKey(new Date())).id }));
   assert.deepEqual({ cities: rules.cities, destinations: rules.destinations }, { cities: 6, destinations: 48 });

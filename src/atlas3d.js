@@ -26,17 +26,18 @@ function makeParisBuilding(x,z,w,d,seed=0){const g=new THREE.Group();g.position.
  // Mansard roof silhouette and dormers.
  for(let q=-1;q<=1;q++){const dormer=box(g,q*w*.27,height+1.45,-d*.18,1.0,1.0,.75,mats.trim);box(g,q*w*.27,height+1.5,-d*.58,.55,.62,.08,mats.window,{cast:false});}
  collider(x,z,w*.91,d*.91);return g;}
-function roadNetwork(){// Street grid is a geographically inspired, compact interpretation of the Île de la Cité.
+function roadNetwork(){// Recorte compacto e autoral inspirado na Île de la Cité.
  road(0,0,260,15);road(0,-44,260,11);road(0,44,260,11);road(-54,0,12,260);road(54,0,12,260);road(-104,0,10,260);road(104,0,10,260);
  for(const z of [-51,51])sidewalk(0,z,260,2.5);for(const x of [-60,60])sidewalk(x,0,2.5,260);
- // Seine banks and water flanking the island.
+ // Seine, quays and bridges around the island.
  box(scene,0,-.05,-116,260,.15,42,mats.water,{cast:false});box(scene,0,-.05,116,260,.15,42,mats.water,{cast:false});
  for(const z of [-91,-72,72,91]){road(0,z,260,3);for(let x=-120;x<=120;x+=18)streetLamp(x,z+2);}
- // Small squares, tree rows and block courtyards.
- for(const x of [-82,-28,28,82])for(const z of [-82,-28,28,82]){if(Math.abs(x)<35&&Math.abs(z)<35)continue;const bx=x,bz=z;makeParisBuilding(bx,bz,18+(Math.abs(x+z)%5),17+(Math.abs(x-z)%5),Math.abs(x*3+z*7));}
+ for(const x of [-112,112]){road(x,0,9,150);for(const z of [-65,-45,-25,0,25,45,65])streetLamp(x+5,z);}
+ // Parisian blocks and small planted courtyards.
+ for(const x of [-82,-28,28,82])for(const z of [-82,-28,28,82]){if(Math.abs(x)<35&&Math.abs(z)<35)continue;makeParisBuilding(x,z,18+(Math.abs(x+z)%5),17+(Math.abs(x-z)%5),Math.abs(x*3+z*7));}
  for(const x of [-42,42])for(const z of [-26,26]){tree(x,z,1.1);tree(x+5,z+4,.8);streetLamp(x-5,z);}
- // Central promenade / small park.
- box(scene,0,.05,0,32,.12,30,mats.grass,{cast:false});for(const x of [-13,13])for(const z of [-12,12])tree(x,z,1.05);
+ // A planted forecourt on the north side of the cathedral.
+ box(scene,0,.05,31,32,.12,17,mats.sidewalk,{cast:false});for(const x of [-13,13]){tree(x,31,.8);streetLamp(x*1.3,38);}
 }
 roadNetwork();
 

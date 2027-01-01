@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ATLAS | Cidades",
+  "name": "ATLAS | Edição mundial",
   "short_name": "ATLAS",
-  "description": "Um jogo de exploração urbana por Paris, Roma e Londres.",
+  "description": "Explore seis cidades, interprete pistas e encontre lugares no mapa.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

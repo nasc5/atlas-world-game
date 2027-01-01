@@ -68,7 +68,7 @@ function achievements(p){const found=p.found.length,completedCities=cities.filte
 {id:"explorer",name:"Olhar atento",description:"Descobriu 8 destinos",unlocked:found>=8},
 {id:"half",name:"Além do mapa",description:"Descobriu 12 destinos",unlocked:found>=12},
 {id:"city",name:"Uma cidade por vez",description:"Concluiu uma cidade",unlocked:completedCities>=1},
-{id:"world",name:"Atlas completo",description:"Descobriu os 24 destinos",unlocked:found===missions.length},
+{id:"world",name:"Atlas completo",description:"Descobriu os 48 destinos",unlocked:found===missions.length},
 {id:"daily3",name:"Ritmo de viagem",description:"Concluiu desafios diários em 3 dias seguidos",unlocked:(p.dailyBestStreak||0)>=3}
 ];}
 function load(){const empty=()=>({score:0,found:[],missionBest:{},streak:0,bestStreak:0,dailyDone:[],dailyLastDate:null,dailyStreak:0,dailyBestStreak:0});try{const raw=localStorage.getItem("atlas-world-progress")||localStorage.getItem("atlas-paris-progress")||"{}",p=JSON.parse(raw),base=empty();return{...base,...p,score:+p.score||0,found:Array.isArray(p.found)?Array.from(new Set(p.found.filter(id=>missions.some(m=>m.id===id)))):[],missionBest:p.missionBest&&typeof p.missionBest==="object"?p.missionBest:{},dailyDone:Array.isArray(p.dailyDone)?p.dailyDone:[],dailyStreak:+p.dailyStreak||0,dailyBestStreak:+p.dailyBestStreak||0};}catch(e){return empty();}}

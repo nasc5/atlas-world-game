@@ -4,7 +4,7 @@ O protótipo usa Three.js 0.180.0, carregado de jsDelivr, sem chave de API e sem
 
 ## Escopo geográfico e fidelidade
 
-A experiência representa artisticamente a Île de la Cité, em Paris, com a catedral como marco central, fachadas inspiradas na arquitetura parisiense, margens do Sena e uma praça. A malha de ruas e os edifícios do entorno são uma composição de protótipo, não um levantamento cadastral nem uma reprodução métrica de cada lote. O exterior da catedral e a nave interior são interpretações artísticas simplificadas, não modelos oficiais ou fotogrametria.
+A experiência representa artisticamente a Île de la Cité, em Paris, com a catedral como marco central, fachadas inspiradas na arquitetura parisiense, margens do Sena e uma praça. O ponto de referência geográfico é a região de Notre-Dame (aproximadamente 48.8534 N, 2.3488 E). A ilha foi dimensionada como um recorte compacto de exploração, mas a malha de ruas e os edifícios do entorno são uma composição de protótipo, não um levantamento cadastral nem uma reprodução métrica de cada lote. O exterior da catedral e a nave interior são interpretações artísticas simplificadas, não modelos oficiais ou fotogrametria.
 
 ## Controles
 

@@ -3,7 +3,7 @@ import * as THREE from "three";
 const root=document.querySelector("#world"),loading=document.querySelector("#loading"),status=document.querySelector("#status");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xb8c7c8);scene.fog=new THREE.Fog(0xb8c7c8,75,230);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,450);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});}catch(error){loading.textContent="Seu navegador não disponibilizou WebGL para esta experiência. Abra o ATLAS 2D e tente em um navegador atualizado.";throw error;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;root.append(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe9f1f4,0x77705f,2.0));
 const sun=new THREE.DirectionalLight(0xffe2bd,2.6);sun.position.set(-65,95,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);

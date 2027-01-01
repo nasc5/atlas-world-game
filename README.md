@@ -19,7 +19,7 @@ O primeiro caderno reúne Torre Eiffel, Museu do Louvre, Arco do Triunfo, Notre-
 
 ## Tecnologias
 
-O jogo usa HTML, CSS e JavaScript. O mapa é exibido com Leaflet e dados do OpenStreetMap. O progresso fica salvo no navegador. Não há cadastro, servidor próprio ou serviço pago.
+O jogo usa HTML, CSS e JavaScript. O mapa é exibido com Leaflet e dados do OpenStreetMap. O progresso fica salvo no navegador. O aplicativo também guarda os arquivos principais para abrir a interface quando estiver sem conexão; o mapa e os recursos externos continuam dependendo da internet. Não há cadastro, servidor próprio ou serviço pago.
 
 ## Publicação
 

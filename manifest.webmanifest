@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "ATLAS | Paris",
+  "short_name": "ATLAS",
+  "description": "Um jogo de exploração urbana por Paris.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0eee8",
+  "theme_color": "#202522",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

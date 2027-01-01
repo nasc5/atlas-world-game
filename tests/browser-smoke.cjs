@@ -35,6 +35,5 @@ const assert = require("node:assert/strict");
   assert.deepEqual({ cities: rules.cities, destinations: rules.destinations }, { cities: 6, destinations: 48 });
   assert.ok(rules.daily);
   await browser.close();
-  process.stdout.write("Browser smoke test passed.
-");
+  process.stdout.write("Browser smoke test passed.");
 })().catch(error => { console.error(error); process.exit(1); });

@@ -25,3 +25,6 @@ test("a sequência diária recomeça depois de um dia ausente",()=>{const p={dai
 test("a diferença entre datas considera a virada do mês e do ano",()=>{assert.equal(g.daysBetween("2026-12-31","2027-01-01"),1);assert.equal(g.daysBetween("2027-01-01","2027-01-03"),2);});
 test("as conquistas são liberadas conforme a exploração avança",()=>{const p={found:["eiffel"],dailyBestStreak:0};assert.equal(g.achievements(p).find(a=>a.id==="first").unlocked,true);assert.equal(g.achievements(p).find(a=>a.id==="world").unlocked,false);});
 test("a avaliação retorna uma classificação coerente com a distância",()=>{const m=g.missions[0],r=g.evaluateGuess(m,{lat:m.lat,lng:m.lng});assert.equal(r.grade,"EXCELENTE");assert.equal(r.close,true);});
+
+test("a interface contém os elementos usados pela nova jornada",()=>{const html=fs.readFileSync("index.html","utf8");for(const id of ["daily-status","best-streak","achievements","overlay","submit","missions","map"])assert.match(html,new RegExp('id="'+id+'"'));});
+test("destinos repetidos no progresso são normalizados",()=>{stored=JSON.stringify({found:["eiffel","eiffel","not-a-place"]});const loaded=g.load();assert.deepEqual(JSON.parse(JSON.stringify(loaded.found)),["eiffel"]);});

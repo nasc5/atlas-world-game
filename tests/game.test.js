@@ -31,3 +31,15 @@ test("destinos repetidos no progresso são normalizados",()=>{stored=JSON.string
 
 test("a campanha tem oito destinos em cada cidade",()=>{for(const city of g.cities)assert.equal(g.missions.filter(m=>m.cityId===city.id).length,8);});
 test("os controles de expedição e som estão disponíveis na interface",()=>{const html=fs.readFileSync("index.html","utf8");assert.match(html,/id="expedition"/);assert.match(html,/id="sound-toggle"/);assert.match(html,/id="share-result"/);});
+
+test("revelar uma pista reduz a pontuação sem alterar a distância",()=>{assert.equal(g.scoreForDistance(0),1000);assert.equal(g.scoreForDistance(0,1),880);assert.equal(g.scoreForDistance(0,2),760);});
+test("a penalidade por pistas tem limite definido",()=>{assert.equal(g.scoreForDistance(0,9),550);});
+test("a avaliação registra o uso de pista",()=>{const m=g.missions[0],r=g.evaluateGuess(m,{lat:m.lat,lng:m.lng},1);assert.equal(r.hintsUsed,1);assert.equal(r.basePoints,1000);assert.equal(r.points,880);});
+test("o desafio diário é estável para a mesma data",()=>{assert.equal(g.dailyMission("2027-01-01").id,g.dailyMission("2027-01-01").id);assert.ok(g.missions.some(m=>m.id===g.dailyMission("2027-01-01").id));});
+test("a conclusão de uma expedição registra o recorde",()=>{const p={expeditionsCompleted:0,bestExpeditionScore:0};g.recordExpedition(p,2400);assert.equal(p.expeditionsCompleted,1);assert.equal(p.bestExpeditionScore,2400);g.recordExpedition(p,1800);assert.equal(p.expeditionsCompleted,2);assert.equal(p.bestExpeditionScore,2400);});
+test("a conquista de expedição depende de uma conclusão registrada",()=>{assert.equal(g.achievements({found:[],missionBest:{},score:0}).find(a=>a.id==="expedition").unlocked,false);assert.equal(g.achievements({found:[],missionBest:{},score:0,expeditionsCompleted:1}).find(a=>a.id==="expedition").unlocked,true);});
+test("a conquista de precisão exige cinco recordes de pelo menos 850 pontos",()=>{const best={a:850,b:850,c:850,d:850,e:850};assert.equal(g.achievements({found:[],missionBest:best}).find(a=>a.id==="precise").unlocked,true);});
+test("o carregamento descarta recordes desconhecidos ou fora do intervalo",()=>{stored=JSON.stringify({missionBest:{eiffel:1001,louvre:-5,unknown:900}});const loaded=g.load();assert.deepEqual(JSON.parse(JSON.stringify(loaded.missionBest)),{});});
+test("o carregamento normaliza valores de progresso",()=>{stored=JSON.stringify({score:-10,streak:-2,dailyStreak:-1,expeditionsCompleted:2.9});const loaded=g.load();assert.equal(loaded.score,0);assert.equal(loaded.streak,0);assert.equal(loaded.dailyStreak,0);assert.equal(loaded.expeditionsCompleted,2);});
+test("a lista diária mantém somente datas no formato esperado",()=>{stored=JSON.stringify({dailyDone:["2027-01-01","amanhã","2027-02-02"]});const loaded=g.load();assert.deepEqual(JSON.parse(JSON.stringify(loaded.dailyDone)),["2027-01-01","2027-02-02"]);});
+test("a interface oferece busca, filtro por cidade e pista gradual",()=>{const html=fs.readFileSync("index.html","utf8");for(const id of ["mission-search","city-filter","hint-button","save-status"])assert.match(html,new RegExp('id="'+id+'"'));});

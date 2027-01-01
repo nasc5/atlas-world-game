@@ -28,3 +28,6 @@ test("a avaliação retorna uma classificação coerente com a distância",()=>{
 
 test("a interface contém os elementos usados pela nova jornada",()=>{const html=fs.readFileSync("index.html","utf8");for(const id of ["daily-status","best-streak","achievements","overlay","submit","missions","map"])assert.match(html,new RegExp('id="'+id+'"'));});
 test("destinos repetidos no progresso são normalizados",()=>{stored=JSON.stringify({found:["eiffel","eiffel","not-a-place"]});const loaded=g.load();assert.deepEqual(JSON.parse(JSON.stringify(loaded.found)),["eiffel"]);});
+
+test("a campanha tem oito destinos em cada cidade",()=>{for(const city of g.cities)assert.equal(g.missions.filter(m=>m.cityId===city.id).length,8);});
+test("os controles de expedição e som estão disponíveis na interface",()=>{const html=fs.readFileSync("index.html","utf8");assert.match(html,/id="expedition"/);assert.match(html,/id="sound-toggle"/);});

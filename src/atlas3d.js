@@ -47,7 +47,7 @@ roadNetwork();
 
 function cathedralExterior(){const g=new THREE.Group();g.position.set(0,0,0);scene.add(g);const limestone=new THREE.MeshStandardMaterial({color:0xc9c2b4,roughness:.9}),shadow=new THREE.MeshStandardMaterial({color:0x8f887c,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x536c83,roughness:.3,emissive:0x162d42,emissiveIntensity:.35});
  // Nave, transept and apse.
- box(g,0,0,0,32,16,13,limestone);box(g,0,0,0,13,16,33,limestone);cylinder(g,0,0,20,6,6,12,limestone,16);
+ box(g,0,0,0,32,16,13,limestone);box(g,0,0,0,13,16,33,limestone);
  // Roof ridges and steep copper-toned roof.
  const roofMat=new THREE.MeshStandardMaterial({color:0x555d5a,roughness:.82});const roof= new THREE.Mesh(new THREE.ConeGeometry(11,7,4),roofMat);roof.rotation.y=Math.PI/4;roof.position.set(0,19,0);roof.scale.set(1,1,1.45);roof.castShadow=true;g.add(roof);
  // West facade, three portals, rose window and gallery.

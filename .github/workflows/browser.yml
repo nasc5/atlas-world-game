@@ -1,0 +1,24 @@
+name: Testes de navegador
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter arquivos
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar navegador de teste
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Iniciar servidor local
+        run: python3 -m http.server 4173 > /tmp/atlas-server.log 2>&1 &
+      - name: Testar interface no Chromium
+        run: node tests/browser.test.cjs

@@ -18,7 +18,7 @@ function road(x,z,w,d){box(scene,x,-.06,z,w,.12,d,mats.road,{cast:false});}
 function sidewalk(x,z,w,d){box(scene,x,.015,z,w,.18,d,mats.sidewalk,{cast:false});}
 function tree(x,z,s=1){const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);cylinder(group,0,0,0,.16*s,.21*s,2.1*s,new THREE.MeshStandardMaterial({color:0x665044}),8);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35*s,1),new THREE.MeshStandardMaterial({color:0x667b61,roughness:1}));crown.position.y=2.6*s;crown.castShadow=true;group.add(crown);}
 function streetLamp(x,z){cylinder(scene,x,0,z,.055,.07,3.4,mats.dark,8);box(scene,x,3.4,z,.65,.08,.1,mats.dark);const glow=new THREE.Mesh(new THREE.SphereGeometry(.13,8,8),new THREE.MeshBasicMaterial({color:0xffe4b2}));glow.position.set(x,3.27,z);scene.add(glow);}
-function makeParisBuilding(x,z,w,d,seed=0){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const height=13+(seed%4)*2.2,wall=new THREE.MeshStandardMaterial({color:[0xc9bca8,0xd2c8b8,0xbdb4a5,0xd9cebd][seed%4],roughness:.92});box(g,0,height/2,0,w,height,d,wall);box(g,0,height+.35,0,w+.35,.65,d+.35,mats.trim);box(g,0,height+1.15,0,w+.2,1.1,d+.2,mats.roof);box(g,0,height+1.75,0,w*.92,.2,d*.92,mats.dark);
+function makeParisBuilding(x,z,w,d,seed=0){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const height=13+(seed%4)*2.2,wall=new THREE.MeshStandardMaterial({color:[0xc9bca8,0xd2c8b8,0xbdb4a5,0xd9cebd][seed%4],roughness:.92});box(g,0,0,0,w,height,d,wall);box(g,0,height+.35,0,w+.35,.65,d+.35,mats.trim);box(g,0,height+1.15,0,w+.2,1.1,d+.2,mats.roof);box(g,0,height+1.75,0,w*.92,.2,d*.92,mats.dark);
  const floors=Math.floor(height/3.1);for(let f=0;f<floors;f++){const yy=2.0+f*3.0;for(let col=0;col<Math.max(2,Math.floor(w/2.4));col++){const xx=-w/2+1.15+col*(w-2.2)/Math.max(1,Math.floor(w/2.4)-1);for(const side of [-1,1]){const win=box(g,xx,yy,z*0,.72,1.45,.12,mats.window,{cast:false});win.position.set(xx,yy,-d/2-.07);if(side===1){const win2=win.clone();win2.position.z=d/2+.07;g.add(win2);}box(g,xx,yy-.82,0,.92,.12,.18,mats.trim,{cast:false}).position.z=-d/2-.1;const sill=box(g,xx,yy-.82,0,.92,.12,.18,mats.trim,{cast:false});sill.position.z=d/2+.1;}}
  }
  // Repeated French balconies on street-facing facade.
@@ -42,22 +42,22 @@ roadNetwork();
 
 function cathedralExterior(){const g=new THREE.Group();g.position.set(0,0,0);scene.add(g);const limestone=new THREE.MeshStandardMaterial({color:0xc9c2b4,roughness:.9}),shadow=new THREE.MeshStandardMaterial({color:0x8f887c,roughness:1}),glass=new THREE.MeshStandardMaterial({color:0x536c83,roughness:.3,emissive:0x162d42,emissiveIntensity:.35});
  // Nave, transept and apse.
- box(g,0,8,0,32,16,13,limestone);box(g,0,8,0,13,16,33,limestone);cylinder(g,0,0,20,6,6,12,limestone,16);
+ box(g,0,0,0,32,16,13,limestone);box(g,0,0,0,13,16,33,limestone);cylinder(g,0,0,20,6,6,12,limestone,16);
  // Roof ridges and steep copper-toned roof.
  const roofMat=new THREE.MeshStandardMaterial({color:0x555d5a,roughness:.82});const roof= new THREE.Mesh(new THREE.ConeGeometry(11,7,4),roofMat);roof.rotation.y=Math.PI/4;roof.position.set(0,19,0);roof.scale.set(1,1,1.45);roof.castShadow=true;g.add(roof);
  // West facade, three portals, rose window and gallery.
- box(g,0,13,-7.2,32,14,1.5,limestone);for(const x of [-9,0,9]){box(g,x,3,-8.1,5.5,6.2,.7,shadow);const arch=new THREE.Mesh(new THREE.TorusGeometry(2.7,.32,8,24,Math.PI),limestone);arch.position.set(x,6.1,-8.1);arch.rotation.z=Math.PI;g.add(arch);box(g,x,2.8,-8.5,3.2,4.8,.12,mats.dark,{cast:false});}
+ box(g,0,0,-7.2,32,14,1.5,limestone);for(const x of [-9,0,9]){box(g,x,3,-8.1,5.5,6.2,.7,shadow);const arch=new THREE.Mesh(new THREE.TorusGeometry(2.7,.32,8,24,Math.PI),limestone);arch.position.set(x,6.1,-8.1);arch.rotation.z=Math.PI;g.add(arch);box(g,x,2.8,-8.5,3.2,4.8,.12,mats.dark,{cast:false});}
  const rose=new THREE.Mesh(new THREE.CylinderGeometry(2.15,2.15,.28,32),glass);rose.rotation.x=Math.PI/2;rose.position.set(0,12.7,-8.05);g.add(rose);const ring=new THREE.Mesh(new THREE.TorusGeometry(2.25,.3,8,40),limestone);ring.position.set(0,12.7,-8.23);g.add(ring);
- for(const x of [-11,11]){box(g,x,22,-7.1,6,22,6,limestone);box(g,x,33,-7.1,6.5,1,6.5,shadow);for(let y=20;y<31;y+=2.8)box(g,x,y,-10.2,2.2,1.4,.12,glass,{cast:false});}
+ for(const x of [-11,11]){box(g,x,14,-7.1,6,22,6,limestone);box(g,x,33,-7.1,6.5,1,6.5,shadow);for(let y=20;y<31;y+=2.8)box(g,x,y,-10.2,2.2,1.4,.12,glass,{cast:false});}
  for(let x=-14;x<=14;x+=2)box(g,x,19,-8.15,.13,1.1,.12,shadow,{cast:false});
  // Buttresses and flying buttress arches.
- for(const x of [-15,-10,10,15])for(const z of [-3,4,11]){box(g,x,7,z,1.2,14,1.2,shadow);const rib=box(g,x*1.08,11,z-1,1,1,3,limestone);rib.rotation.x=-.3;}
+ for(const x of [-15,-10,10,15])for(const z of [-3,4,11]){box(g,x,0,z,1.2,14,1.2,shadow);const rib=box(g,x*1.08,11,z-1,1,1,3,limestone);rib.rotation.x=-.3;}
  // Towers, pinnacles and spire.
  const spire=new THREE.Mesh(new THREE.ConeGeometry(3.1,20,8),roofMat);spire.position.set(0,34,0);g.add(spire);
  box(g,0,3,18.7,7,6,.65,shadow);box(g,-2,2.8,19.05,2.1,4.8,.12,mats.dark,{cast:false});box(g,2,2.8,19.05,2.1,4.8,.12,mats.dark,{cast:false});collider(0,0,37,37);return g;}
 cathedralExterior();
 
-function makeInterior(){const g=new THREE.Group();scene.add(g);g.visible=false;const floor=new THREE.MeshStandardMaterial({color:0x8b8171,roughness:.85}),stone=new THREE.MeshStandardMaterial({color:0xc8bdab,roughness:.9}),rib=new THREE.MeshStandardMaterial({color:0x938777,roughness:.9}),glass=new THREE.MeshStandardMaterial({color:0x426a8b,emissive:0x163d68,emissiveIntensity:.8,roughness:.3});box(g,0,-.1,0,23,.3,74,floor,{cast:false});box(g,0,18,-37,23,36,1,stone);box(g,0,18,37,23,36,1,stone);box(g,-11,18,0,1,36,74,stone);box(g,11,18,0,1,36,74,stone);box(g,0,28,0,23,1,74,stone);
+function makeInterior(){const g=new THREE.Group();scene.add(g);g.visible=false;const floor=new THREE.MeshStandardMaterial({color:0x8b8171,roughness:.85}),stone=new THREE.MeshStandardMaterial({color:0xc8bdab,roughness:.9}),rib=new THREE.MeshStandardMaterial({color:0x938777,roughness:.9}),glass=new THREE.MeshStandardMaterial({color:0x426a8b,emissive:0x163d68,emissiveIntensity:.8,roughness:.3});box(g,0,-.1,0,23,.3,74,floor,{cast:false});box(g,0,0,-37,23,36,1,stone);box(g,0,0,37,23,36,1,stone);box(g,-11,0,0,1,36,74,stone);box(g,11,0,0,1,36,74,stone);box(g,0,28,0,23,1,74,stone);
  for(const z of [-27,-15,-3,9,21,33])for(const x of [-7.5,7.5]){cylinder(g,x,0,z,.8,1.15,17,stone,12);const arch=new THREE.Mesh(new THREE.TorusGeometry(7.5,.32,8,28,Math.PI),rib);arch.position.set(0,17,z);arch.rotation.z=Math.PI;g.add(arch);}
  for(const z of [-31,-19,-7,5,17,29])for(const x of [-11.1,11.1]){const win=box(g,x,13,z, .2,7,3.6,glass,{cast:false});win.rotation.z=.05;box(g,x*.98,13,z, .35,8,.25,rib,{cast:false});}
  // Rose window at the sanctuary end.

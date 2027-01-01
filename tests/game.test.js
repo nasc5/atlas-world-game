@@ -8,7 +8,7 @@ const context={window:{},localStorage:{getItem:()=>stored,setItem:(_key,value)=>
 vm.runInNewContext(source,context);
 const g=context.window.AtlasGame;
 
-test("o percurso contém 24 locais em três cidades",()=>{assert.equal(g.missions.length,24);assert.equal(new Set(g.missions.map(m=>m.id)).size,8);});
+test("o percurso contém 24 locais em três cidades",()=>{assert.equal(g.missions.length,24);assert.equal(new Set(g.missions.map(m=>m.id)).size,24);});
 test("a distância de um ponto para ele mesmo é zero",()=>{assert.equal(g.distanceKm({lat:48.85,lng:2.35},{lat:48.85,lng:2.35}),0);});
 test("a distância é simétrica",()=>{const a={lat:48.85837,lng:2.29448},b={lat:48.86061,lng:2.33764};assert.ok(g.distanceKm(a,b)>0);assert.ok(Math.abs(g.distanceKm(a,b)-g.distanceKm(b,a))<1e-10);});
 test("palpites mais próximos recebem mais pontos",()=>{assert.ok(g.scoreForDistance(.1)>g.scoreForDistance(1));assert.ok(g.scoreForDistance(1)>g.scoreForDistance(4));});

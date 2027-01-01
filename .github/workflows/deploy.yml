@@ -1,4 +1,7 @@
 name: Publicar ATLAS
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 on:
   push:
     branches: [main]

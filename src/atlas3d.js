@@ -19,12 +19,16 @@ function sidewalk(x,z,w,d){box(scene,x,.015,z,w,.18,d,mats.sidewalk,{cast:false}
 function tree(x,z,s=1){const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);cylinder(group,0,0,0,.16*s,.21*s,2.1*s,new THREE.MeshStandardMaterial({color:0x665044}),8);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35*s,1),new THREE.MeshStandardMaterial({color:0x667b61,roughness:1}));crown.position.y=2.6*s;crown.castShadow=true;group.add(crown);}
 function streetLamp(x,z){cylinder(scene,x,0,z,.055,.07,3.4,mats.dark,8);box(scene,x,3.4,z,.65,.08,.1,mats.dark);const glow=new THREE.Mesh(new THREE.SphereGeometry(.13,8,8),new THREE.MeshBasicMaterial({color:0xffe4b2}));glow.position.set(x,3.27,z);scene.add(glow);}
 function makeParisBuilding(x,z,w,d,seed=0){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const height=13+(seed%4)*2.2,wall=new THREE.MeshStandardMaterial({color:[0xc9bca8,0xd2c8b8,0xbdb4a5,0xd9cebd][seed%4],roughness:.92});box(g,0,0,0,w,height,d,wall);box(g,0,height+.35,0,w+.35,.65,d+.35,mats.trim);box(g,0,height+1.15,0,w+.2,1.1,d+.2,mats.roof);box(g,0,height+1.75,0,w*.92,.2,d*.92,mats.dark);
- const floors=Math.floor(height/3.1);for(let f=0;f<floors;f++){const yy=2.0+f*3.0;for(let col=0;col<Math.max(2,Math.floor(w/2.4));col++){const xx=-w/2+1.15+col*(w-2.2)/Math.max(1,Math.floor(w/2.4)-1);for(const side of [-1,1]){const win=box(g,xx,yy,z*0,.72,1.45,.12,mats.window,{cast:false});win.position.set(xx,yy,-d/2-.07);if(side===1){const win2=win.clone();win2.position.z=d/2+.07;g.add(win2);}box(g,xx,yy-.82,0,.92,.12,.18,mats.trim,{cast:false}).position.z=-d/2-.1;const sill=box(g,xx,yy-.82,0,.92,.12,.18,mats.trim,{cast:false});sill.position.z=d/2+.1;}}
- }
- // Repeated French balconies on street-facing facade.
- for(let f=1;f<floors;f++){const yy=2.9+f*3;box(g,0,yy,-d/2-.32,w*.88,.09,.65,mats.trim,{cast:false});for(let q=0;q<Math.floor(w/1.2);q++)box(g,-w*.4+q*1.1,yy+.42,-d/2-.55,.045,.75,.045,mats.dark,{cast:false});}
- // Mansard roof silhouette and dormers.
- for(let q=-1;q<=1;q++){const dormer=box(g,q*w*.27,height+1.45,-d*.18,1.0,1.0,.75,mats.trim);box(g,q*w*.27,height+1.5,-d*.58,.55,.62,.08,mats.window,{cast:false});}
+ // Instanced windows keep the facades detailed without creating thousands of draw calls.
+ const floors=Math.floor(height/3.2),cols=Math.max(3,Math.min(6,Math.floor(w/3.3))),count=floors*cols*2,windows=new THREE.InstancedMesh(boxGeo,mats.window,count),sills=new THREE.InstancedMesh(boxGeo,mats.trim,count),dummy=new THREE.Object3D();let index=0;
+ for(let f=0;f<floors;f++){const yy=2.0+f*3.0;for(let col=0;col<cols;col++){const xx=-w/2+1.25+col*(w-2.5)/Math.max(1,cols-1);for(const side of [-1,1]){const faceZ=side*(d/2+.07);dummy.position.set(xx,yy+.72,faceZ);dummy.scale.set(.72,1.45,.12);dummy.updateMatrix();windows.setMatrixAt(index,dummy.matrix);dummy.position.set(xx,yy-.76,side*(d/2+.1));dummy.scale.set(.92,.12,.18);dummy.updateMatrix();sills.setMatrixAt(index,dummy.matrix);index++;}}}
+ windows.castShadow=false;windows.receiveShadow=true;sills.castShadow=false;sills.receiveShadow=true;g.add(windows,sills);
+ // Continuous balcony ledges and a small number of instanced balusters.
+ const railCount=Math.max(1,floors-1)*Math.floor(w/1.4),rails=new THREE.InstancedMesh(boxGeo,mats.dark,railCount);index=0;
+ for(let f=1;f<floors;f++){const yy=2.9+f*3;box(g,0,yy,-d/2-.32,w*.88,.09,.65,mats.trim,{cast:false});for(let q=0;q<Math.floor(w/1.4);q++){dummy.position.set(-w*.4+q*1.35,yy+.42,-d/2-.55);dummy.scale.set(.045,.75,.045);dummy.updateMatrix();rails.setMatrixAt(index++,dummy.matrix);}}
+ rails.castShadow=false;g.add(rails);
+ // Three dormers and a restrained roofline.
+ for(let q=-1;q<=1;q++){box(g,q*w*.27,height+1.45,-d*.18,1.0,1.0,.75,mats.trim);box(g,q*w*.27,height+1.5,-d*.58,.55,.62,.08,mats.window,{cast:false});}
  collider(x,z,w*.91,d*.91);return g;}
 function roadNetwork(){// Recorte compacto e autoral inspirado na Île de la Cité.
  road(0,0,260,15);road(0,-44,260,11);road(0,44,260,11);road(-54,0,12,260);road(54,0,12,260);road(-104,0,10,260);road(104,0,10,260);

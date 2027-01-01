@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+<g stroke="#c9b9a7" stroke-width="1.2" opacity=".8">
+<circle cx="330" cy="205" r="160"/><ellipse cx="330" cy="205" rx="72" ry="160"/><ellipse cx="330" cy="205" rx="132" ry="160"/>
+<path d="M170 205h320M190 125h280M190 285h280M330 45v320"/>
+<path d="M215 105c48 28 85 39 117 34 34-5 58-28 94-31M184 244c53-34 95-36 131-19 31 15 64 14 113-7M247 346c24-37 57-57 91-55 42 2 71 25 103 47"/>
+</g>
+<g stroke="#98664e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+<path d="M208 168C247 110 291 126 330 165S407 220 451 179 500 115 526 154"/>
+<path d="M208 168C246 238 288 277 330 260S405 236 451 179"/>
+<path d="M330 165C355 112 395 89 435 103"/>
+</g>
+<g fill="#98664e" stroke="#f0eee8" stroke-width="5">
+<circle cx="208" cy="168" r="8"/><circle cx="330" cy="165" r="8"/><circle cx="451" cy="179" r="8"/><circle cx="330" cy="260" r="8"/><circle cx="435" cy="103" r="8"/><circle cx="526" cy="154" r="8"/>
+</g>
+<g stroke="#394b42" stroke-width="2" stroke-linecap="round" opacity=".8">
+<path d="M208 151v-17m-7 17h14M330 148v-17m-7 17h14M451 162v-17m-7 17h14M330 243v-17m-7 17h14M435 86V69m-7 17h14M526 137v-17m-7 17h14"/>
+</g>
+<g fill="#394b42" opacity=".68" font-family="Georgia,serif" font-size="12" letter-spacing="2">
+<text x="177" y="119">NEW YORK</text><text x="302" y="112">PARIS</text><text x="424" y="64">LONDON</text><text x="298" y="302">ROME</text><text x="420" y="260">ISTANBUL</text><text x="500" y="105">KYOTO</text>
+</g>
+<g stroke="#98664e" stroke-width="1.2" opacity=".6"><path d="M80 360h95M80 354v12M175 354v12M510 340h65M510 334v12M575 334v12"/></g>
+<g fill="#98664e" opacity=".7"><circle cx="95" cy="80" r="2"/><circle cx="560" cy="285" r="2"/><circle cx="125" cy="285" r="2"/><circle cx="550" cy="65" r="2"/></g>
+</svg>

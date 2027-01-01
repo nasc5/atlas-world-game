@@ -85,3 +85,7 @@ button{touch-action:manipulation}
 .score .stats small{font-size:8px}
 #mission-count{font-variant-numeric:tabular-nums}
 @media(max-width:620px){.city-illustration{height:132px;margin-top:12px}.how-to{margin-top:13px}.score .stats{gap:9px}.score .stats b{font-size:18px}}
+
+.explore3d-button{display:inline-flex;align-items:center;gap:15px;min-height:42px;padding:12px 14px;border:1px solid #a66d4e;background:#a66d4e;color:#fffaf2;text-decoration:none;font:600 9px var(--sans);letter-spacing:.12em;transition:background .2s ease,border-color .2s ease}
+.explore3d-button:hover{background:#80523b;border-color:#80523b}
+@media(max-width:620px){.explore3d-button{font-size:8px;padding:11px 10px}}

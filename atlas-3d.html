@@ -26,5 +26,5 @@
  <div class="status" id="status"><strong>ÎLE DE LA CITÉ</strong> · Explore as ruas e aproxime-se da catedral.</div>
 </div>
 <div class="modal" id="interior" hidden><article><span class="badge3d">INTERIOR · NOTRE-DAME</span><h1>Um espaço para olhar para cima.</h1><p>Você entrou em uma interpretação 3D original da nave da catedral. Observe as colunas, os arcos e a luz atravessando os vitrais. Este interior é uma reconstrução artística simplificada, não um levantamento arquitetônico oficial.</p><button id="leaveInterior">VOLTAR À RUA</button></article></div>
-<script type="module" src="src/atlas3d.js"></script>
+<script type="module" src="src/atlas3d.js" onerror="document.querySelector('#loading').textContent='Não foi possível carregar o módulo 3D. Verifique a conexão e tente novamente.';"></script>
 </body></html>

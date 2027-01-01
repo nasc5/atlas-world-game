@@ -1,7 +1,7 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -36,7 +36,8 @@ const assert = require("node:assert/strict");
   assert.match(await threePage.title(), /ATLAS 3D/);
   assert.equal(await threePage.locator(".touch-controls").isVisible(), true);
   assert.match(await threePage.locator(".help").innerText(), /W A S D/);
-  assert.equal(await threePage.locator("#loading").isVisible(), true);
+  await threePage.waitForSelector("#world canvas", { timeout: 20000 });
+  assert.equal(await threePage.locator("#loading").isVisible(), false);
   assert.match(await threePage.locator("script[type='importmap']").innerText(), /three@0.180.0/);
   await threePage.close();
   assert.equal(await page.locator("#hint-button").isVisible(), false);

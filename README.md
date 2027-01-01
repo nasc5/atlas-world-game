@@ -11,7 +11,8 @@ A edição mundial reúne 48 locais em Paris, Roma, Londres, Nova York, Istambul
 1. Escolha uma parada na lista ou abra o desafio do dia.
 2. Leia o fragmento e a pista de localização.
 3. Marque no mapa o ponto que acredita ser o destino.
-4. Se precisar, revele a pista, considerando a redução de 12% na pontuação.\n5. Confirme a resposta, confira a distância e descubra a história daquele lugar.
+4. Se precisar, revele a pista, considerando a redução de 12% na pontuação. 
+5. Confirme a resposta, confira a distância e descubra a história daquele lugar.
 
 O jogo tem três formas de entrar em uma partida: percurso livre, desafio diário e expedição de cinco destinos escolhidos aleatoriamente entre as seis cidades. A lista de destinos pode ser pesquisada por nome e filtrada por cidade. Cada cidade tem uma ilustração vetorial original. O desafio diário oferece uma localização diferente de acordo com a data do dispositivo. A primeira conclusão do dia concede 250 pontos extras. A sequência diária avança quando os desafios são concluídos em dias consecutivos. Os efeitos sonoros originais são opcionais e começam desligados. O resultado da jornada pode ser compartilhado pelo menu nativo do dispositivo ou copiado para a área de transferência. Jogar novamente no mesmo dia não concede o bônus outra vez.
 

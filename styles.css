@@ -32,3 +32,16 @@ button{touch-action:manipulation}
 @media(max-width:850px){.achievements{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.collection{padding:30px 0}.collection-heading{align-items:start}.collection-heading h2{font-size:30px}.best-record{min-width:100px}.best-record strong{font-size:28px}.best-record small{font-size:7px;line-height:1.5}.achievements{grid-template-columns:1fr 1fr;gap:7px;margin-top:16px}.achievement{padding:9px;gap:7px;min-height:68px}.achievement b{font-size:9px}.achievement small{font-size:8px}.mission:hover{padding-left:1px}}
 @media(max-width:380px){.achievements{grid-template-columns:1fr}.collection-heading{gap:10px}.best-record{min-width:90px}}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:21px}
+.hero-actions .daily-button{margin-top:0}
+.expedition-button{display:inline-flex;align-items:center;gap:17px;min-height:42px;padding:12px 14px;border:1px solid var(--forest);background:var(--forest);color:#f0eee8;font:600 9px var(--sans);letter-spacing:.12em;cursor:pointer}
+.expedition-button:hover{background:#26372f}
+.sound-toggle{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 10px;font:600 8px var(--sans);letter-spacing:.1em;cursor:pointer}
+.sound-toggle[aria-pressed="true"]{border-color:var(--rust);color:var(--rust)}
+.overlay article{animation:arrive .24s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.guess-pin{animation:pin-in .18s ease-out}
+@keyframes pin-in{from{transform:scale(.55);opacity:.4}to{transform:scale(1);opacity:1}}
+@media(max-width:620px){header{gap:8px}header>span{flex:1;text-align:right;line-height:1.5}.sound-toggle{font-size:7px;padding:7px 8px}.hero-actions{gap:7px}.expedition-button,.daily-button{font-size:8px;padding:11px 10px}}
+@media(prefers-reduced-motion:reduce){.overlay article,.guess-pin{animation:none}}

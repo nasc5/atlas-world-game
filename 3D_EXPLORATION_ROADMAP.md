@@ -45,6 +45,22 @@ Esses itens exigem dados licenciados, modelagem 3D, texturização, otimização
 7. **Compatibilidade:** modo 2D existente preservado como alternativa, fallback quando WebGL não estiver disponível e carregamento progressivo.
 8. **Publicação:** GitHub Pages, sem backend obrigatório e sem serviço pago.
 
+## Estado de implementação em 1º de janeiro de 2027
+
+A primeira fatia jogável de Paris foi adicionada ao repositório e está em validação:
+
+- Página 3D separada, ligada ao jogo principal.
+- Three.js 0.180.0 via CDN público, sem chave ou serviço pago.
+- Personagem em terceira pessoa, teclado, câmera por arraste, corrida e controle touch.
+- Cena urbana procedural com quarteirões, fachadas parisienses estilizadas, margens do Sena e catedral.
+- Interior simplificado da nave da catedral, com entrada e retorno pela tecla E.
+- Colisões externas e limites internos básicos.
+- Modo 2D preservado.
+- Geometria de fachadas otimizada com instancing para reduzir chamadas de desenho.
+- Teste automatizado de navegador ampliado para verificar a página 3D e o canvas WebGL.
+
+**Limite desta entrega:** o cenário é uma interpretação procedural inspirada na Île de la Cité, com referência geográfica em Notre-Dame. Ainda não usa uma extração validada de ruas e footprints do OpenStreetMap, não é um modelo cadastral exato e não é fotorealista. O interior também é uma interpretação artística. A auditoria de dados/licenças da Fase 0 e a aceitação geográfica da Fase 1 continuam pendentes. Não há ainda pedestres, veículos, animações urbanas, ciclo de dia/noite ou interiores adicionais.
+
 ## Fases e critérios de aceitação
 
 ### Fase 0: auditoria técnica e de dados

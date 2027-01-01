@@ -19,4 +19,4 @@ jobs:
       - name: Executar testes
         run: npm test
       - name: Verificar arquivos principais
-        run: test -f index.html && test -f manifest.webmanifest && test -f sw.js && test -f icon.svg && test -f assets/atlas-route.svg
+        run: test -f index.html && test -f manifest.webmanifest && test -f sw.js && test -f icon.svg && test -f assets/atlas-route.svg && test -f assets/cities/paris.svg && test -f assets/cities/rome.svg && test -f assets/cities/london.svg && test -f assets/cities/new-york.svg && test -f assets/cities/istanbul.svg && test -f assets/cities/kyoto.svg && test -f tests/browser.test.cjs

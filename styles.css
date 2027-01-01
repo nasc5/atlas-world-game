@@ -52,3 +52,20 @@ button{touch-action:manipulation}
 
 .share-result{display:block;width:100%;margin:0 0 9px;padding:12px 16px;border:1px solid var(--line);background:transparent;color:var(--forest);text-align:left;font-size:9px;font-weight:600;letter-spacing:.12em;cursor:pointer}
 .share-result:hover{border-color:var(--rust);color:var(--rust)}
+
+.mission-tools{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0 8px}
+.mission-tools label{font-size:8px;font-weight:700;letter-spacing:.13em;color:#85877f}
+.mission-tools input,.mission-tools select{width:100%;min-width:0;border:1px solid var(--line);border-radius:0;background:#f6f4ef;color:var(--ink);padding:10px 11px;font:11px var(--sans)}
+.mission-tools input:focus,.mission-tools select:focus{outline:2px solid var(--rust);outline-offset:1px}
+.empty-search{font-size:11px;line-height:1.7;color:var(--muted);padding:15px 3px}
+.hint-tools{display:flex;align-items:start;gap:10px;flex-wrap:wrap;margin-top:10px}
+#hint-button{flex:0 0 auto;border:1px solid #c9b7a6;background:transparent;color:var(--rust);padding:10px 12px;font-size:8px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+#hint-button:disabled{opacity:.6;cursor:default}
+.hint{flex:1 1 220px;min-width:0;margin:0;background:#e8e4da;border-left:2px solid var(--rust);padding:10px 13px;font-size:10px;line-height:1.7;color:#686e67}
+.hint[hidden],#hint-button[hidden]{display:none}
+.map-unavailable{padding:24px;max-width:320px;color:#555b54;font-size:12px;line-height:1.7}
+.achievements{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.achievements{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.side{min-width:0}.mission-tools{grid-template-columns:1fr 1fr;column-gap:8px}.mission-tools input,.mission-tools select{grid-row:2}.mission-tools label:first-child{grid-column:1}.mission-tools label:nth-of-type(2){grid-column:2}}
+@media(max-width:620px){.mission-tools{grid-template-columns:1fr 1fr}.mission-tools input,.mission-tools select{font-size:12px}.achievements{grid-template-columns:repeat(2,minmax(0,1fr))}.hint-tools{gap:7px}#hint-button{width:100%;text-align:left}.hint{flex-basis:100%}}
+@media(max-width:380px){.achievements{grid-template-columns:1fr}}

@@ -4,7 +4,7 @@ Jogue: https://nasc5.github.io/atlas-world-game/
 
 ATLAS é um jogo de exploração urbana. O jogador recebe fragmentos de histórias reais, observa o mapa e tenta encontrar o endereço correspondente. A distância entre o palpite e o destino define a pontuação.
 
-O primeiro caderno reúne 24 locais em Paris, Roma e Londres. Cada destino pode ser revisitado, mas os pontos de um local só aumentam quando a nova tentativa supera a melhor marca anterior.
+A edição mundial reúne 48 locais em Paris, Roma, Londres, Nova York, Istambul e Kyoto. Cada cidade apresenta oito destinos, com pistas próprias e referências a diferentes períodos históricos. Cada destino pode ser revisitado, mas os pontos de um local só aumentam quando a nova tentativa supera a melhor marca anterior.
 
 ## Como jogar
 
@@ -27,7 +27,7 @@ As conquistas acompanham marcos de exploração, como descobrir os primeiros des
 
 **Roma:** Coliseu, Panteão, Fontana di Trevi, Castel Sant'Angelo, Piazza Navona, Escadaria da Praça da Espanha, Fórum Romano e Basílica de São Pedro.
 
-**Londres:** Torre de Londres, Abadia de Westminster, Catedral de São Paulo, Palácio de Buckingham, Museu Britânico, Tower Bridge, Trafalgar Square e Elizabeth Tower.
+**Londres:** Torre de Londres, Abadia de Westminster, Catedral de São Paulo, Palácio de Buckingham, Museu Britânico, Tower Bridge, Trafalgar Square e Elizabeth Tower.\n\n**Nova York:** Estátua da Liberdade, Ellis Island, Central Park, Ponte do Brooklyn, Grand Central Terminal, Flatiron Building, Empire State Building e Memorial do 11 de Setembro.\n\n**Istambul:** Santa Sofia, Mesquita Azul, Palácio de Topkapi, Cisterna da Basílica, Torre de Gálata, Grande Bazar, Mesquita Süleymaniye e Torre da Donzela.\n\n**Kyoto:** Kiyomizu-dera, Fushimi Inari Taisha, Kinkaku-ji, Ginkaku-ji, Castelo Nijō, Ryoan-ji, Santuário Yasaka e Bosque de Bambu de Arashiyama.
 
 ## Tecnologias
 

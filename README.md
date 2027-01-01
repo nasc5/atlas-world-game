@@ -1,5 +1,7 @@
 # ATLAS
 
+Jogue: https://nasc5.github.io/atlas-world-game/
+
 ATLAS é um jogo de exploração urbana. A primeira edição percorre Paris: oito lugares, oito histórias e um mapa para descobrir onde cada uma delas aconteceu.
 
 Leia o fragmento de uma história, observe o mapa e marque o ponto que acredita ser o destino. Quanto mais perto chegar, maior será sua pontuação. O desafio do dia escolhe um dos destinos com base na data local do dispositivo.

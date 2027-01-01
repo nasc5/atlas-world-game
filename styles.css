@@ -69,3 +69,19 @@ button{touch-action:manipulation}
 @media(max-width:850px){.side{min-width:0}.mission-tools{grid-template-columns:1fr 1fr;column-gap:8px}.mission-tools input,.mission-tools select{grid-row:2}.mission-tools label:first-child{grid-column:1}.mission-tools label:nth-of-type(2){grid-column:2}}
 @media(max-width:620px){.mission-tools{grid-template-columns:1fr 1fr}.mission-tools input,.mission-tools select{font-size:12px}.achievements{grid-template-columns:repeat(2,minmax(0,1fr))}.hint-tools{gap:7px}#hint-button{width:100%;text-align:left}.hint{flex-basis:100%}}
 @media(max-width:380px){.achievements{grid-template-columns:1fr}}
+
+.skip-link{position:absolute;top:-60px;left:12px;z-index:3000;padding:11px 14px;background:var(--ink);color:var(--paper);font-size:11px}
+.skip-link:focus{top:10px}
+.how-to{max-width:470px;margin-top:17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.how-to summary{cursor:pointer;list-style:none;color:var(--forest);font-size:8px;font-weight:700;letter-spacing:.15em}
+.how-to summary::-webkit-details-marker{display:none}
+.how-to summary:after{content:" +";color:var(--rust);font-size:13px}
+.how-to[open] summary:after{content:" −"}
+.how-to ol{margin:12px 0 4px;padding-left:18px;color:#686e67;font-size:10px;line-height:1.9}
+.city-illustration{display:block;width:100%;height:112px;object-fit:cover;margin:15px 0 4px;border:1px solid #d0c8bc}
+.score .stats{justify-content:space-between;gap:12px}
+.score .stats div{min-width:0}
+.score .stats b{font-size:19px}
+.score .stats small{font-size:8px}
+#mission-count{font-variant-numeric:tabular-nums}
+@media(max-width:620px){.city-illustration{height:132px;margin-top:12px}.how-to{margin-top:13px}.score .stats{gap:9px}.score .stats b{font-size:18px}}

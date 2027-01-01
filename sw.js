@@ -1,5 +1,5 @@
 const CACHE_NAME = "atlas-shell-v2";
-const APP_FILES = ["./", "./index.html", "./styles.css", "./src/game.js", "./src/main.js", "./manifest.webmanifest", "./icon.svg"];
+const APP_FILES = ["./", "./index.html", "./styles.css", "./src/game.js", "./src/main.js", "./manifest.webmanifest", "./icon.svg", "./assets/atlas-route.svg"];
 const EXTERNAL_ASSETS = [
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
   "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"

@@ -32,8 +32,19 @@ const missions=[
 ].map(x=>({id:x[0],cityId:x[1],name:x[2],area:x[3],era:x[4],lat:x[5],lng:x[6],story:x[7],fact:x[8],hint:x[9],difficulty:"PERCURSO MODERADO"}));
 function distanceKm(a,b){const r=v=>v*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),x=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function scoreForDistance(k){return k<=.15?1000:k<=.35?850:k<=.7?700:k<=1.2?500:k<=2?300:k<=3.5?150:50;}
-function evaluateGuess(m,g){const distance=distanceKm(m,g);return{distance,points:scoreForDistance(distance),close:distance<=.35};}
-function load(){try{const p=JSON.parse(localStorage.getItem("atlas-world-progress")||localStorage.getItem("atlas-paris-progress")||"{}");return{score:+p.score||0,found:Array.isArray(p.found)?p.found.filter(id=>missions.some(m=>m.id===id)):[],missionBest:p.missionBest&&typeof p.missionBest==="object"?p.missionBest:{},streak:+p.streak||0,bestStreak:+p.bestStreak||0};}catch(e){return{score:0,found:[],missionBest:{},streak:0,bestStreak:0};}}
+function evaluateGuess(m,g){const distance=distanceKm(m,g);return{distance,points:scoreForDistance(distance),close:distance<=.35,grade:distance<=.15?"EXCELENTE":distance<=.35?"PRECISO":distance<=.7?"MUITO BOM":distance<=1.2?"BOM":distance<=2?"EM PROGRESSO":"EXPLORAÇÃO"};}
+function dateKey(date){const d=date instanceof Date?date:new Date(date);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function daysBetween(a,b){const parse=s=>{const x=s.split("-").map(Number);return Date.UTC(x[0],x[1]-1,x[2]);};return Math.round((parse(b)-parse(a))/86400000);}
+function updateDaily(progress,today){const p=progress,history=Array.isArray(p.dailyDone)?p.dailyDone:[];if(history.includes(today))return{awarded:false,streak:p.dailyStreak||0};const gap=p.dailyLastDate?daysBetween(p.dailyLastDate,today):0;p.dailyStreak=gap===1?(p.dailyStreak||0)+1:1;p.dailyBestStreak=Math.max(p.dailyBestStreak||0,p.dailyStreak);p.dailyLastDate=today;p.dailyDone=[...history,today].slice(-90);return{awarded:true,streak:p.dailyStreak};}
+function achievements(p){const found=p.found.length,completedCities=cities.filter(c=>missions.filter(m=>m.cityId===c.id).every(m=>p.found.includes(m.id))).length;return[
+{id:"first",name:"Primeiro passo",description:"Descobriu seu primeiro destino",unlocked:found>=1},
+{id:"explorer",name:"Olhar atento",description:"Descobriu 8 destinos",unlocked:found>=8},
+{id:"half",name:"Além do mapa",description:"Descobriu 12 destinos",unlocked:found>=12},
+{id:"city",name:"Uma cidade por vez",description:"Concluiu uma cidade",unlocked:completedCities>=1},
+{id:"world",name:"Atlas completo",description:"Descobriu os 24 destinos",unlocked:found===missions.length},
+{id:"daily3",name:"Ritmo de viagem",description:"Concluiu desafios diários em 3 dias seguidos",unlocked:(p.dailyBestStreak||0)>=3}
+];}
+function load(){const empty=()=>({score:0,found:[],missionBest:{},streak:0,bestStreak:0,dailyDone:[],dailyLastDate:null,dailyStreak:0,dailyBestStreak:0});try{const raw=localStorage.getItem("atlas-world-progress")||localStorage.getItem("atlas-paris-progress")||"{}",p=JSON.parse(raw),base=empty();return{...base,...p,score:+p.score||0,found:Array.isArray(p.found)?p.found.filter(id=>missions.some(m=>m.id===id)):[],missionBest:p.missionBest&&typeof p.missionBest==="object"?p.missionBest:{},dailyDone:Array.isArray(p.dailyDone)?p.dailyDone:[],dailyStreak:+p.dailyStreak||0,dailyBestStreak:+p.dailyBestStreak||0};}catch(e){return empty();}}
 function save(p){localStorage.setItem("atlas-world-progress",JSON.stringify(p));}
-w.AtlasGame={cities,missions,distanceKm,scoreForDistance,evaluateGuess,load,save};
+w.AtlasGame={cities,missions,distanceKm,scoreForDistance,evaluateGuess,dateKey,daysBetween,updateDaily,achievements,load,save};
 })(window);

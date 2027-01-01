@@ -23,9 +23,9 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin && !isLeaflet) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
-      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put("./index.html", response.clone()));
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
       return response;
-    }).catch(() => caches.match("./index.html")));
+    }).catch(async () => (await caches.match(request)) || caches.match("./index.html")));
     return;
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {

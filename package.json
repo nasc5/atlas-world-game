@@ -1,0 +1,1 @@
+{"name":"atlas-paris","version":"1.0.0","private":true,"description":"Jogo de exploração urbana ambientado em Paris","scripts":{"test":"node --test","check":"node --check src/game.js && node --check src/main.js"}}
